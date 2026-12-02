@@ -48,6 +48,7 @@
                 offer: "$29.00",
                 price: "",
                 oldPrice: "$39.00",
+                rating:5,
                 sale: true,
                 star: "./svg/Vector (1).png",
             },
@@ -56,6 +57,7 @@
                 name: "Magna etiam tempor orci",
                 img: "toppicks/image 11 (1).png",
                 offer: "$29.00",
+                rating:5,
                 price: "",
                 oldPrice: "$39.00",
                 sale: true,
@@ -68,6 +70,7 @@
                  offer: "",
                 price: "$39.00",
                 oldPrice: "",
+                rating:2,
                 sale: false,
                 star: "svg/Vector (1).png",
             },
@@ -78,6 +81,7 @@
                 offer: "",
                 price: "$39.00",
                 oldPrice: "",
+               rating:3,
                 sale: false,
                 star: "svg/Vector (1).png",
             },
@@ -87,6 +91,7 @@
                 img: "toppicks/image 11 (4).png",
                 offer: "$29.00",
                 price: "",
+              rating:5,
                 oldPrice: "$39.00",
                 sale: true,
                 star: "svg/Vector (1).png",
@@ -96,6 +101,7 @@
                 name: "Magna etiam tempor orci",
                 img: "toppicks/image 11 (5).png",
                  offer: "",
+            rating:3,
                 price: "$39.00",
                 oldPrice: "",
                 sale: false,
@@ -107,6 +113,7 @@
                 img: "toppicks/image 11 (6).png",
                 offer: "$29.00",
                 price: "",
+              rating:5,
                 oldPrice: "$39.00",
                 sale: true,
                 star: "svg/Vector (1).png",
@@ -116,6 +123,7 @@
                 name: "Magna etiam tempor orci",
                 img: "toppicks/image 11 (7).png",
                  offer: "",
+             rating:4,
                 price: "$39.00",
                 oldPrice: "",
                 sale: false,
@@ -185,12 +193,12 @@
                             <p class="oldrate">${product.oldPrice}</p>
                         </div>
                         <div class="starjs">
-                             <img src="${product.star}" alt="">
-                             <img src="${product.star}" alt="">
-                             <img src="${product.star}" alt="">
-                             <img src="${product.star}" alt="">
-                             <img src="${product.star}" alt="">
+                         ${displayStars(product.rating || 0)}
+                        ( ${Number(product.rating).toFixed(1)})
+                         <div class="cardemoji">
+                         ${disimg(product.rating)}
                          </div>
+                            </div>
                          </div>
                 `;
                 productsContainer.appendChild(card);
@@ -236,12 +244,12 @@ function displaySaleProducts() {
                             <p class="oldrate">${product.oldPrice}</p>
                         </div>
                     <div class="starjs">
-                        <img src="${product.star}" alt="Rating">
-                        <img src="${product.star}" alt="Rating">
-                        <img src="${product.star}" alt="Rating">
-                        <img src="${product.star}" alt="Rating">
-                        <img src="${product.star}" alt="Rating">
-                    </div>
+                         ${displayStars(product.rating || 0)}
+                         (${Number(product.rating).toFixed(1)})
+                         <div class="cardemoji">
+                         ${disimg(product.rating)}
+                         </div>
+                            </div>
                 </div>
             </div>
         `;
@@ -374,6 +382,7 @@ function displaySaleProducts() {
         }
  /* =================================
     DISPLAY CART
+    console.table("🚀 ~ CART:", CART)
  ================================= */
 /* =================================
    TRIGGER BOUNCE ON CART IMAGE
@@ -799,3 +808,65 @@ function displaySaleProducts() {
         });
 
 // ----------------------------------------------------------------------
+
+function displayStars(rating) {
+    let stars = "";
+
+    for (let i = 1; i <= 5; i++) {
+        if (i <= Number(rating)) {
+            stars += `<img src="svg/Vector.png" class="star" alt="Filled star">`;
+        } else {
+            stars += `<img src="svg/Vector (1).png" class="star" alt="Empty star">`;
+        }
+    }
+
+    return stars;
+}
+
+const container = document.getElementById("starjs");
+
+products.forEach(prod => {
+    container.innerHTML += `
+        <div class="rating">
+            ${displayStars(prod.rating)}
+            <span class="rating-number">${Number(prod.rating).toFixed(1)}</span>
+        </div>
+    `;
+});
+
+function disimg(rating) {
+    let emoji = "";
+    rating = Number(rating);
+
+    if (rating === 5) {
+        emoji = `<img src="./svg/5star.jpg" class="star" alt="Rating 5">`;
+    } 
+    else if (rating === 4) {
+        emoji = `<img src="./svg/4star.jpg" class="star" alt="Rating 4">`;
+    } 
+    else if (rating === 3) {
+        emoji = `<img src="./svg/3star.jpg" class="star" alt="Rating 3">`;
+    } 
+    else if (rating === 2) {
+        emoji = `<img src="./svg/2star.jpg" class="star" alt="Rating 2">`;
+    } 
+    else if (rating === 1) {
+        emoji = `<img src="./svg/1star.jpg" class="star" alt="Rating 1">`;
+    } 
+    else {
+        emoji = `<img src="./svg/heart.svg" class="star" alt="Default">`;
+    }
+
+    return emoji;
+}
+
+const conta = document.getElementById("starjs");
+
+products.forEach(prod => {
+    conta.innerHTML += `
+        <div class="rating">
+            ${disimg(prod.rating)}
+           
+        </div>
+    `;
+});
